@@ -1,0 +1,16 @@
+services:
+  k6:
+    image: grafana/k6:latest
+    container_name: k6-runner
+    volumes:
+      - .:/scripts
+      - ./resultados:/resultados
+    entrypoint: ["k6", "run", "/scripts/test.js"]
+    networks:
+      - tesis_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  tesis_net:
+    external: true
